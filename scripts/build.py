@@ -1,4 +1,4 @@
-﻿import html, json, pathlib, time, urllib.request
+import html, json, pathlib, time, urllib.request
 
 OUT = pathlib.Path("dist")
 OUT.mkdir(exist_ok=True)
@@ -39,7 +39,7 @@ for r in rows:
     verdict = (
         "Current — LEI renewal is up to date."
         if r["reg_status"] == "ISSUED"
-        else "Flag — LEI is not ISSUED; confirm entity standing before wiring funds or signing."
+        else "LEI registration is not ISSUED; verify directly before relying on it."
     )
     page_html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -57,6 +57,7 @@ for r in rows:
 <li><strong>Next renewal:</strong> {e['next_renewal'] or 'n/a'}</li>
 </ul>
 <hr>
+<p><small>Source: GLEIF API (CC0 1.0). Not affiliated with or endorsed by GLEIF. Reflects LEI registration status only.</small></p>
 <p>Setting up or vetting an Indonesian counterparty? <a href="{TOLL}">PT PMA &amp; KBLI pre-check vault ($39)</a>.</p>
 </body></html>"""
     (OUT / f"{r['lei']}.html").write_text(page_html, encoding="utf-8")
@@ -72,7 +73,7 @@ links = "\n".join(
     f"<body><h1>Indonesia LEI Verification Nodes ({len(rows)})</h1>"
     f"<p>ISSUED: {issued} | Non-ISSUED / lapsed: {lapsed}</p>"
     f"<p><a href='{TOLL}'>PT PMA &amp; KBLI pre-check vault ($39)</a></p>"
-    f"<ul>{links}</ul></body></html>",
+    f"<p><small>Source: GLEIF API (CC0 1.0). Not affiliated with or endorsed by GLEIF. Reflects LEI registration status only.</small></p><ul>{links}</ul></body></html>",
     encoding="utf-8",
 )
 urls = [f"<url><loc>{BASE}</loc></url>"] + [
