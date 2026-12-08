@@ -15,12 +15,12 @@ jobs:
           H="api.""gleif.""org"
           {
             echo "=== GLEIF ID ==="
-            curl -sS -m 20 -D - "https://${H}/api/v1/lei-records?filter[entity.legalAddress.country]=ID&page[size]=3" -o /tmp/gleif.txt | head -n 15
-            head -c 450 /tmp/gleif.txt; echo ""
+            curl -gsS -m 20 -D - "https://${H}/api/v1/lei-records?filter[entity.legalAddress.country]=ID&page[size]=3" -o /tmp/gleif.txt 2>&1 | head -n 15
+            head -c 450 /tmp/gleif.txt 2>&1; echo ""
           } > probe.txt || true
       - run: |
           git config user.name "probe-bot"
           git config user.email "probe-bot@https://github.com"
           git add probe.txt
-          git commit -m "probe gleif id" || exit 0
+          git commit -m "probe gleif -g" || exit 0
           git push
