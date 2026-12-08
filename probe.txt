@@ -1,16 +1,2 @@
-=== CKAN ===
-HTTP/2 404 
-date: Tue, 08 Dec 2026 18:50:51 GMT
-content-type: text/html; charset=utf-8
-cache-control: private, no-cache, no-store, max-age=0, must-revalidate
-permissions-policy: geolocation=(), microphone=(), camera=()
-referrer-policy: strict-origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains
-x-content-type-options: nosniff
-x-frame-options: DENY
-x-xss-protection: 1; mode=block
-vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Accept-Encoding
-link: </_next/static/media/e4af272ccee01ff0-s.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/e807dee2426166ad-s.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </images/logo.png>; rel=preload; as="image"
-x-powered-by: Next.js
+=== JKT CKAN ===
 
-<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/_next/static/css/6b674d29793f94cb.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/css/1950b75b695126f3.css" data-precedence="next"/><link rel="preload" as="script" fet
