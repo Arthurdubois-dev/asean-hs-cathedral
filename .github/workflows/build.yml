@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['scripts/build.py', '.github/workflows/build.yml']
+  schedule:
+    - cron: '0 2 * * 1'
   workflow_dispatch:
 jobs:
   compile:
@@ -16,8 +18,13 @@ jobs:
           python-version: '3.12'
       - run: python scripts/build.py > probe.txt
       - run: |
+          cp probe.txt dist/probe.txt
           git config user.name "probe-bot"
           git config user.email "probe-bot@https://github.com"
           git add probe.txt
-          git commit -m "build count" || exit 0
-          git push
+          git commit -m "build count" || true
+          git push origin HEAD:main || true
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
