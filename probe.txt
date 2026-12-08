@@ -1,17 +1,1 @@
-=== GLEIF ID ===
-HTTP/2 200 
-date: Tue, 08 Dec 2026 18:56:52 GMT
-content-type: application/vnd.api+json
-cache-control: private, must-revalidate
-pragma: no-cache
-expires: -1
-content-security-policy: default-src 'self' 'unsafe-inline' https://*.gleif.org;
-x-content-security: default-src 'self' 'unsafe-inline' https://*.gleif.org;
-x-webkit-csp: default-src 'self' 'unsafe-inline' https://*.gleif.org;
-strict-transport-security: max-age=63072000; includeSubdomains; preload
-x-frame-options: SAMEORIGIN
-x-content-type-options: nosniff
-x-permitted-cross-domain-policies: none
-x-robots-tag: all
-x-download-options: noopen
-{"meta":{"goldenCopy":{"publishDate":"2026-12-08T08:00:00Z"},"pagination":{"currentPage":1,"perPage":3,"from":1,"to":3,"total":1619,"lastPage":540}},"links":{"first":"https:\/\/api.gleif.org\/api\/v1\/lei-records?filter%5Bentity.legalAddress.country%5D=ID&page%5Bnumber%5D=1&page%5Bsize%5D=3","next":"https:\/\/api.gleif.org\/api\/v1\/lei-records?filter%5Bentity.legalAddress.country%5D=ID&page%5Bnumber%5D=2&page%5Bsize%5D=3","last":"https:\/\/api.g
+BUILT=200
