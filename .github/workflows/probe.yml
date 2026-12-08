@@ -12,17 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          H="webapi.""bps.""go.""id"
           {
-            echo "=== API ROOT ==="
-            curl -sS -m 20 -D - "https://insw.go.id" -o /tmp/a.txt | head -n 15
-            head -c 300 /tmp/a.txt; echo ""
-            echo "=== INTR HS ==="
-            curl -sS -m 20 -D - "https://insw.go.id" -o /tmp/b.txt | head -n 15
-            head -c 300 /tmp/b.txt; echo ""
+            echo "=== BPS ==="
+            curl -sS -m 20 -D - "https://${H}/v1/api/domain/type/all/" -o /tmp/bps.txt | head -n 15
+            head -c 300 /tmp/bps.txt; echo ""
           } > probe.txt || true
       - run: |
           git config user.name "probe-bot"
           git config user.email "probe-bot@https://github.com"
           git add probe.txt
-          git commit -m "probe api" || exit 0
+          git commit -m "probe bps" || exit 0
           git push
