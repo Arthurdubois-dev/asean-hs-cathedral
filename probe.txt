@@ -1,16 +1,16 @@
-=== BPS ===
-HTTP/1.1 403 Forbidden
-date: Tue, 08 Dec 2026 18:49:49 GMT
-content-type: application/json; charset=utf-8
+=== CKAN ===
+HTTP/2 404 
+date: Tue, 08 Dec 2026 18:50:51 GMT
+content-type: text/html; charset=utf-8
+cache-control: private, no-cache, no-store, max-age=0, must-revalidate
+permissions-policy: geolocation=(), microphone=(), camera=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
 x-content-type-options: nosniff
 x-frame-options: DENY
-referrer-policy: no-referrer
-content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
-access-control-allow-origin: *
-access-control-allow-credentials: true
-set-cookie: 0d7cc6e54fd685842cf4b014152893dd=04d66f43b005897e3f1b5b20764fb9a3; path=/; HttpOnly
-Set-Cookie: bps-cookie=!yzTcQ8oP6njPqrQ6RyCkdsaJ8gCM6zXEvXBtQVRMBO38o/wiqUG1hOwzYSPf/hHw+ypn9zW4ZEmYmw==; path=/; Httponly; Secure
-Set-Cookie: TS01f947ca=01266d26d09a60446b25ee6a47273ef157ffea37aacd19d6c06f7d863481dcaf5bc125d7ed66355adb50c488e6f63e4bd30e269954; Path=/; Domain=.webapi.bps.go.id
-Transfer-Encoding: chunked
+x-xss-protection: 1; mode=block
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Accept-Encoding
+link: </_next/static/media/e4af272ccee01ff0-s.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </_next/static/media/e807dee2426166ad-s.p.woff2>; rel=preload; as="font"; crossorigin=""; type="font/woff2", </images/logo.png>; rel=preload; as="image"
+x-powered-by: Next.js
 
-{"status":"Error","message":"Parameter key or type is missing."}
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/_next/static/css/6b674d29793f94cb.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/css/1950b75b695126f3.css" data-precedence="next"/><link rel="preload" as="script" fet
