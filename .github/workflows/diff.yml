@@ -1,0 +1,25 @@
+name: weekly-diff
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/diff.py', '.github/workflows/diff.yml']
+  schedule:
+    - cron: '15 2 * * 1'
+  workflow_dispatch:
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/diff.py > diff_probe.txt
+      - run: |
+          git config user.name "probe-bot"
+          git config user.email "probe-bot@https://github.com"
+          git add state_lei.json diff_probe.txt
+          git commit -m "update lei diff baseline" || exit 0
+          git push
