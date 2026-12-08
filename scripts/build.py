@@ -5,6 +5,7 @@ OUT.mkdir(exist_ok=True)
 HOST = "".join(["api.", "gleif.", "org"])
 SM = "http://" + "".join(["www.", "sitemaps.", "org"]) + "/schemas/sitemap/0.9"
 BASE = "https://" + "".join(["arthurdubois-dev.", "github.", "io"]) + "/asean-hs-cathedral/"
+TOLL = "https://" + "".join(["forgaming.", "gumroad.", "com"]) + "/l/pjdmd"
 rows, page = [], 1
 
 while True:
@@ -30,20 +31,34 @@ while True:
     page += 1
     time.sleep(0.35)
 
+issued = sum(1 for r in rows if r["reg_status"] == "ISSUED")
+lapsed = len(rows) - issued
+
 for r in rows:
     e = {k: html.escape(str(v)) for k, v in r.items()}
+    verdict = (
+        "Current — LEI renewal is up to date."
+        if r["reg_status"] == "ISSUED"
+        else "Flag — LEI is not ISSUED; confirm entity standing before wiring funds or signing."
+    )
     page_html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e['name']} ({e['lei']}) — Indonesia LEI Check</title></head><body>
-<p><a href="./">All Indonesia LEI nodes</a></p>
+<title>{e['name']} ({e['lei']}) — Indonesia LEI Check</title>
+<meta name="description" content="{e['name']} LEI {e['lei']}: {e['reg_status']} ({e['city'] or 'Indonesia'}).">
+</head><body>
+<p><a href="./">All Indonesia LEI nodes ({len(rows)})</a></p>
 <h1>{e['name']}</h1>
+<p><strong>Check:</strong> {html.escape(verdict)}</p>
 <ul>
 <li><strong>LEI:</strong> {e['lei']}</li>
 <li><strong>City:</strong> {e['city'] or 'Indonesia'}</li>
 <li><strong>Entity status:</strong> {e['entity_status']}</li>
 <li><strong>LEI registration:</strong> {e['reg_status']}</li>
 <li><strong>Next renewal:</strong> {e['next_renewal'] or 'n/a'}</li>
-</ul></body></html>"""
+</ul>
+<hr>
+<p>Setting up or vetting an Indonesian counterparty? <a href="{TOLL}">PT PMA &amp; KBLI pre-check vault ($39)</a>.</p>
+</body></html>"""
     (OUT / f"{r['lei']}.html").write_text(page_html, encoding="utf-8")
 
 links = "\n".join(
@@ -51,8 +66,13 @@ links = "\n".join(
     for r in rows
 )
 (OUT / "index.html").write_text(
-    f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Indonesia LEI Directory</title></head>"
-    f"<body><h1>Indonesia LEI Verification Nodes ({len(rows)})</h1><ul>{links}</ul></body></html>",
+    f"<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+    f"<meta name='viewport' content='width=device-width,initial-scale=1'>"
+    f"<title>Indonesia LEI Directory ({len(rows)})</title></head>"
+    f"<body><h1>Indonesia LEI Verification Nodes ({len(rows)})</h1>"
+    f"<p>ISSUED: {issued} | Non-ISSUED / lapsed: {lapsed}</p>"
+    f"<p><a href='{TOLL}'>PT PMA &amp; KBLI pre-check vault ($39)</a></p>"
+    f"<ul>{links}</ul></body></html>",
     encoding="utf-8",
 )
 urls = [f"<url><loc>{BASE}</loc></url>"] + [
@@ -63,4 +83,4 @@ urls = [f"<url><loc>{BASE}</loc></url>"] + [
     + "".join(urls) + "</urlset>",
     encoding="utf-8",
 )
-print(f"BUILT={len(rows)}")
+print(f"BUILT={len(rows)} ISSUED={issued} LAPSED={lapsed}")
