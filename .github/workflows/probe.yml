@@ -2,12 +2,29 @@
 on:
   push:
     branches: [main]
+    paths: ['.github/workflows/probe.yml']
   workflow_dispatch:
 jobs:
   check:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          curl -sSL -m 20 -D - "https://insw.go.id" -o /tmp/out.html | head -n 20
-          wc -c /tmp/out.html
-          grep -iE "hs|btki|lartas|captcha|cloudflare" /tmp/out.html | head -n 15
+          {
+            echo "=== ROOT ==="
+            curl -sSL -m 20 -D - "https://insw.go.id" -o /tmp/a.html | head -n 20
+            wc -c /tmp/a.html
+            grep -iE "hs|btki|lartas|captcha|cloudflare|__next|window\." /tmp/a.html | head -n 12
+            echo "=== INTR ==="
+            curl -sSL -m 20 -D - "https://insw.go.id" -o /tmp/b.html | head -n 20
+            wc -c /tmp/b.html
+            grep -iE "hs|btki|lartas|captcha|cloudflare|__next|window\." /tmp/b.html | head -n 12
+          } > probe.txt || true
+      - run: |
+          git config user.name "probe-bot"
+          git config user.email "probe-bot@https://github.com"
+          git add probe.txt
+          git commit -m "probe output" || exit 0
+          git push
