@@ -1,48 +1,16 @@
-=== API ROOT ===
-HTTP/1.1 200 OK
-Date: Tue, 08 Dec 2026 18:48:09 GMT
-Content-Type: text/html
-Connection: keep-alive
-Server: nginx
-Content-Security-Policy: default-src 'self'  https://embed.tawk.to; script-src 'self' 'nonce-cb294951533d1c09a2daa469c6fb7b68' https://cdn.jsdelivr.net https://embed.tawk.to https://info-insw.kemenkeu.go.id https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://www.gstatic.com; connect-src https://cdn.jsdelivr.net https://sso.insw.go.id 'self' wss://*.tawk.to https://va.tawk.to https://embed.tawk.to https://sso.insw.go.id https://ipv4.icanhazip.com https://api.insw.go.id https://bi.insw.go.id https://info-insw.kemenkeu.go.id https://googleads.g.doubleclick.net https://www.google.com; img-src 'self'  https://cdn.jsdelivr.net https://embed.tawk.to https://sso.insw.go.id https://api.insw.go.id https://info-insw.kemenkeu.go.id data:; style-src 'self' 'nonce-cb294951533d1c09a2daa469c6fb7b68' https://insw-agent.kemenkeu.go.id https://embed.tawk.to https://fonts.googleapis.com https://info-insw.kemenkeu.go.id; font-src 'self'  https://embed.tawk.to https://fonts.gstatic.com https://info-insw.kemenkeu.go.id data:; frame-src 'self' https://insw-agent.kemenkeu.go.id https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'self' https://www.google.com https://www.gstatic.com;
-Cache-Control: no-cache, no-store, must-revalidate
-X-Robots-Tag: index,follow
-X-Content-Type-Options: nosniff
-X-XSS-Protection: 1; mode=block
-Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: geolocation=(self), microphone=(), camera=()
-Cross-Origin-Embedder-Policy: unsafe-none
-Cross-Origin-Opener-Policy: cross-origin
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <title>Official Website Indonesia National Single Window</title>
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="the
-=== INTR HS ===
-HTTP/1.1 200 OK
-Date: Tue, 08 Dec 2026 18:48:10 GMT
-Content-Type: text/html
-Connection: keep-alive
-Server: nginx
-Content-Security-Policy: default-src 'self'  https://embed.tawk.to; script-src 'self' 'nonce-aa6beb20fdcaf4a635c9a9c4476c85dd' https://cdn.jsdelivr.net https://embed.tawk.to https://info-insw.kemenkeu.go.id https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://www.gstatic.com; connect-src https://cdn.jsdelivr.net https://sso.insw.go.id 'self' wss://*.tawk.to https://va.tawk.to https://embed.tawk.to https://sso.insw.go.id https://ipv4.icanhazip.com https://api.insw.go.id https://bi.insw.go.id https://info-insw.kemenkeu.go.id https://googleads.g.doubleclick.net https://www.google.com; img-src 'self'  https://cdn.jsdelivr.net https://embed.tawk.to https://sso.insw.go.id https://api.insw.go.id https://info-insw.kemenkeu.go.id data:; style-src 'self' 'nonce-aa6beb20fdcaf4a635c9a9c4476c85dd' https://insw-agent.kemenkeu.go.id https://embed.tawk.to https://fonts.googleapis.com https://info-insw.kemenkeu.go.id; font-src 'self'  https://embed.tawk.to https://fonts.gstatic.com https://info-insw.kemenkeu.go.id data:; frame-src 'self' https://insw-agent.kemenkeu.go.id https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com; frame-ancestors 'self' https://www.google.com https://www.gstatic.com;
-Cache-Control: no-cache, no-store, must-revalidate
-X-Robots-Tag: index,follow
-X-Content-Type-Options: nosniff
-X-XSS-Protection: 1; mode=block
-Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: geolocation=(self), microphone=(), camera=()
-Cross-Origin-Embedder-Policy: unsafe-none
-Cross-Origin-Opener-Policy: cross-origin
-<!doctype html>
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <title>Official Website Indonesia National Single Window</title>
-        <link rel="icon" href="/favicon.ico" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="the
+=== BPS ===
+HTTP/1.1 403 Forbidden
+date: Tue, 08 Dec 2026 18:49:49 GMT
+content-type: application/json; charset=utf-8
+x-content-type-options: nosniff
+x-frame-options: DENY
+referrer-policy: no-referrer
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+access-control-allow-origin: *
+access-control-allow-credentials: true
+set-cookie: 0d7cc6e54fd685842cf4b014152893dd=04d66f43b005897e3f1b5b20764fb9a3; path=/; HttpOnly
+Set-Cookie: bps-cookie=!yzTcQ8oP6njPqrQ6RyCkdsaJ8gCM6zXEvXBtQVRMBO38o/wiqUG1hOwzYSPf/hHw+ypn9zW4ZEmYmw==; path=/; Httponly; Secure
+Set-Cookie: TS01f947ca=01266d26d09a60446b25ee6a47273ef157ffea37aacd19d6c06f7d863481dcaf5bc125d7ed66355adb50c488e6f63e4bd30e269954; Path=/; Domain=.webapi.bps.go.id
+Transfer-Encoding: chunked
+
+{"status":"Error","message":"Parameter key or type is missing."}
