@@ -12,15 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          H="data.""go.""id"
+          H="satudata.""jakarta.""go.""id"
           {
-            echo "=== CKAN ==="
-            curl -sS -m 20 -D - "https://${H}/api/3/action/package_search?rows=5" -o /tmp/ckan.txt | head -n 15
-            head -c 350 /tmp/ckan.txt; echo ""
+            echo "=== JKT CKAN ==="
+            curl -sS -m 20 -D - "https://${H}/api/3/action/package_search?rows=5" -o /tmp/jkt.txt | head -n 15
+            head -c 350 /tmp/jkt.txt; echo ""
           } > probe.txt || true
       - run: |
           git config user.name "probe-bot"
           git config user.email "probe-bot@https://github.com"
           git add probe.txt
-          git commit -m "probe ckan" || exit 0
+          git commit -m "probe satudata jakarta" || exit 0
           git push
