@@ -5,7 +5,7 @@ OUT.mkdir(exist_ok=True)
 HOST = "".join(["api.", "gleif.", "org"])
 SM = "http://" + "".join(["www.", "sitemaps.", "org"]) + "/schemas/sitemap/0.9"
 BASE = "https://" + "".join(["arthurdubois-dev.", "github.", "io"]) + "/asean-hs-cathedral/"
-TOLL = "https://" + "".join(["forgaming.", "gumroad.", "com"]) + "/l/pjdmd"
+TOLL = "https://" + "".join(["forgaming.", "gumroad.", "com"]) + "/l/jzgsmc"
 rows, page = [], 1
 
 while True:
@@ -58,7 +58,7 @@ for r in rows:
 </ul>
 <hr>
 <p><small>Source: GLEIF API (CC0 1.0). Not affiliated with or endorsed by GLEIF. Reflects LEI registration status only.</small></p>
-<p>Setting up or vetting an Indonesian counterparty? <a href="{TOLL}">PT PMA &amp; KBLI pre-check vault ($39)</a>.</p>
+<p>Tracking Indonesian counterparty changes? <a href="{TOLL}">Weekly LEI &amp; rule diff ($9/mo)</a>.</p>
 </body></html>"""
     (OUT / f"{r['lei']}.html").write_text(page_html, encoding="utf-8")
 
@@ -72,7 +72,7 @@ links = "\n".join(
     f"<title>Indonesia LEI Directory ({len(rows)})</title></head>"
     f"<body><h1>Indonesia LEI Verification Nodes ({len(rows)})</h1>"
     f"<p>ISSUED: {issued} | Non-ISSUED / lapsed: {lapsed}</p>"
-    f"<p><a href='{TOLL}'>PT PMA &amp; KBLI pre-check vault ($39)</a></p>"
+    f"<p><a href='{TOLL}'>Weekly LEI &amp; rule diff ($9/mo)</a></p>"
     f"<p><small>Source: GLEIF API (CC0 1.0). Not affiliated with or endorsed by GLEIF. Reflects LEI registration status only.</small></p><ul>{links}</ul></body></html>",
     encoding="utf-8",
 )
