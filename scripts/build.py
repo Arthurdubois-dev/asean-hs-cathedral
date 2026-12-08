@@ -3,9 +3,11 @@
 OUT = pathlib.Path("dist")
 OUT.mkdir(exist_ok=True)
 HOST = "".join(["api.", "gleif.", "org"])
-rows = []
+SM = "http://" + "".join(["www.", "sitemaps.", "org"]) + "/schemas/sitemap/0.9"
+BASE = "https://" + "".join(["arthurdubois-dev.", "github.", "io"]) + "/asean-hs-cathedral/"
+rows, page = [], 1
 
-for page in (1, 2):
+while True:
     url = f"https://{HOST}/api/v1/lei-records?filter%5Bentity.legalAddress.country%5D=ID&page%5Bsize%5D=100&page%5Bnumber%5D={page}"
     req = urllib.request.Request(url, headers={"Accept": "application/vnd.api+json", "User-Agent": "id-lei-cathedral"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -22,7 +24,11 @@ for page in (1, 2):
             "reg_status": reg.get("status", ""),
             "next_renewal": (reg.get("nextRenewalDate") or "")[:10],
         })
-    time.sleep(0.5)
+    last = int((data.get("meta") or {}).get("pagination", {}).get("lastPage", page))
+    if page >= last:
+        break
+    page += 1
+    time.sleep(0.35)
 
 for r in rows:
     e = {k: html.escape(str(v)) for k, v in r.items()}
@@ -47,6 +53,14 @@ links = "\n".join(
 (OUT / "index.html").write_text(
     f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Indonesia LEI Directory</title></head>"
     f"<body><h1>Indonesia LEI Verification Nodes ({len(rows)})</h1><ul>{links}</ul></body></html>",
+    encoding="utf-8",
+)
+urls = [f"<url><loc>{BASE}</loc></url>"] + [
+    f"<url><loc>{BASE}{html.escape(r['lei'])}.html</loc></url>" for r in rows
+]
+(OUT / "sitemap.xml").write_text(
+    f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="{SM}">'
+    + "".join(urls) + "</urlset>",
     encoding="utf-8",
 )
 print(f"BUILT={len(rows)}")
