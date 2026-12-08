@@ -1,0 +1,23 @@
+﻿name: build
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/build.py', '.github/workflows/build.yml']
+  workflow_dispatch:
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/build.py > probe.txt
+      - run: |
+          git config user.name "probe-bot"
+          git config user.email "probe-bot@https://github.com"
+          git add probe.txt
+          git commit -m "build count" || exit 0
+          git push
