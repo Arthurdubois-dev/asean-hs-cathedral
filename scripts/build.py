@@ -72,7 +72,7 @@ links = "\n".join(
     f"<title>Indonesia LEI Directory ({len(rows)})</title></head>"
     f"<body><h1>Indonesia LEI Verification Nodes ({len(rows)})</h1>"
     f"<p>ISSUED: {issued} | Non-ISSUED / lapsed: {lapsed}</p>"
-    f"<p><a href='{TOLL}'>Weekly LEI &amp; rule diff ($9/mo)</a></p>"
+    (f"<h2>Latest Weekly Diff Sample</h2><pre>{html.escape(chr(10).join(pathlib.Path('latest_diff.txt').read_text(encoding='utf-8').splitlines()[:6]))}</pre>" if pathlib.Path("latest_diff.txt").exists() else "") + f"<p><a href='{TOLL}'>Get full weekly LEI diff ($9/mo)</a></p>"
     f"<p><small>Source: GLEIF API (CC0 1.0). Not affiliated with or endorsed by GLEIF. Reflects LEI registration status only.</small></p><ul>{links}</ul></body></html>",
     encoding="utf-8",
 )

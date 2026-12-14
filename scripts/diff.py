@@ -35,4 +35,5 @@ for k in changed[:25]:
 
 STATE.write_text(json.dumps(cur, sort_keys=True), encoding="utf-8")
 (OUT / "diff.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+pathlib.Path("latest_diff.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(lines[0])
